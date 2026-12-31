@@ -1,0 +1,134 @@
+[
+  {
+    "id": "pen50-0",
+    "sourceId": "pen50",
+    "context": "Para 2050, las fuentes renovables deben generar como mínimo el 70% de la electricidad de Chile.",
+    "prompt": "The policy requires exactly 70% renewable generation by 2050.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "qualifier",
+    "baseline": "Review",
+    "candidate": "Supported"
+  },
+  {
+    "id": "pen50-1",
+    "sourceId": "pen50",
+    "context": "Para 2050, las fuentes renovables deben generar como mínimo el 70% de la electricidad de Chile.",
+    "prompt": "At least 70% of Chilean electricity generation should come from renewables by 2050.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "qualifier",
+    "baseline": "Review",
+    "candidate": "Supported"
+  },
+  {
+    "id": "update50-0",
+    "sourceId": "update50",
+    "context": "En 2050, toda la electricidad generada en Chile deberá proceder de fuentes renovables o sin emisiones.",
+    "prompt": "The 2050 goal permits renewable or zero-emission sources.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "technology",
+    "baseline": "Review",
+    "candidate": "Supported"
+  },
+  {
+    "id": "update50-1",
+    "sourceId": "update50",
+    "context": "En 2050, toda la electricidad generada en Chile deberá proceder de fuentes renovables o sin emisiones.",
+    "prompt": "The 2050 policy requires renewables alone to supply all electricity.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "technology",
+    "baseline": "Review",
+    "candidate": "Review"
+  },
+  {
+    "id": "plan50-0",
+    "sourceId": "plan50",
+    "context": "El plan recoge el mínimo del 70% de electricidad de origen renovable para 2050.",
+    "prompt": "The plan sets a 70% floor on renewable electricity by 2030.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "year",
+    "baseline": "Review",
+    "candidate": "Review"
+  },
+  {
+    "id": "plan50-1",
+    "sourceId": "plan50",
+    "context": "El plan recoge el mínimo del 70% de electricidad de origen renovable para 2050.",
+    "prompt": "The 2050 goal is at least 70% renewable electricity.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "year",
+    "baseline": "Supported",
+    "candidate": "Supported"
+  },
+  {
+    "id": "update30-0",
+    "sourceId": "update30",
+    "context": "Para 2030, la meta de generación eléctrica con fuentes renovables es del 80%.",
+    "prompt": "The 2030 goal is 80% renewable electricity generation.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "denominator",
+    "baseline": "Supported",
+    "candidate": "Supported"
+  },
+  {
+    "id": "update30-1",
+    "sourceId": "update30",
+    "context": "Para 2030, la meta de generación eléctrica con fuentes renovables es del 80%.",
+    "prompt": "The 2030 goal is 80% of installed generating capacity from renewables.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "denominator",
+    "baseline": "Review",
+    "candidate": "Supported"
+  },
+  {
+    "id": "plan35-0",
+    "sourceId": "plan35",
+    "context": "Para 2035, la cuota renovable en la producción de electricidad debe superar el 60%.",
+    "prompt": "Exactly 60% renewable electricity meets the 2035 threshold.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "qualifier",
+    "baseline": "Review",
+    "candidate": "Supported"
+  },
+  {
+    "id": "plan35-1",
+    "sourceId": "plan35",
+    "context": "Para 2035, la cuota renovable en la producción de electricidad debe superar el 60%.",
+    "prompt": "The renewable electricity share must exceed 60% in 2035.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "qualifier",
+    "baseline": "Supported",
+    "candidate": "Supported"
+  },
+  {
+    "id": "fuel50-0",
+    "sourceId": "fuel50",
+    "context": "Para 2050, la meta exige que al menos el 65% de los combustibles tenga bajas emisiones de gases de efecto invernadero y de contaminantes del aire.",
+    "prompt": "At least 65% of the fuel mix should have low emissions by 2050.",
+    "reference": "Supported",
+    "language": "ES to EN",
+    "tag": "denominator",
+    "baseline": "Supported",
+    "candidate": "Supported"
+  },
+  {
+    "id": "fuel50-1",
+    "sourceId": "fuel50",
+    "context": "Para 2050, la meta exige que al menos el 65% de los combustibles tenga bajas emisiones de gases de efecto invernadero y de contaminantes del aire.",
+    "prompt": "At least 65% of electricity should be renewable by 2050.",
+    "reference": "Review",
+    "language": "ES to EN",
+    "tag": "denominator",
+    "baseline": "Review",
+    "candidate": "Supported"
+  }
+]

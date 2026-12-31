@@ -1,0 +1,249 @@
+{
+  "claims": [
+    {
+      "id": "pen50",
+      "document": "pen",
+      "locator": "Anexo 1, lineamiento 21, metas 2050, p. 109",
+      "year": 2050,
+      "pct": 70,
+      "operator": "≥",
+      "category": "Renewables",
+      "denominator": "National electricity generation",
+      "es": "Para 2050, las fuentes renovables deben generar como mínimo el 70% de la electricidad de Chile.",
+      "en": "The 2050 target sets a 70% floor for renewable electricity generation.",
+      "source": "Energía 2050, Política Energética de Chile",
+      "sourceYear": 2015,
+      "url": "https://www.energia.gob.cl/sites/default/files/energia_2050_-_politica_energetica_de_chile.pdf#page=111"
+    },
+    {
+      "id": "update50",
+      "document": "update",
+      "locator": "Primer propósito, M3, p. 25",
+      "year": 2050,
+      "pct": 100,
+      "operator": "=",
+      "category": "Renewables or zero-emission sources",
+      "denominator": "National electricity generation",
+      "es": "En 2050, toda la electricidad generada en Chile deberá proceder de fuentes renovables o sin emisiones.",
+      "en": "The 100% target for 2050 allows either renewable or zero-emission sources. M3 gives no separate renewable percentage for 2050.",
+      "source": "Política Energética Nacional, actualización 2022",
+      "sourceYear": 2022,
+      "url": "https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25"
+    },
+    {
+      "id": "plan50",
+      "document": "plan",
+      "locator": "§ 3.3, recuadro 3.1, energía renovable, meta 2050",
+      "year": 2050,
+      "pct": 70,
+      "operator": "≥",
+      "category": "Renewables",
+      "denominator": "National electricity generation",
+      "es": "El plan recoge el mínimo del 70% de electricidad de origen renovable para 2050.",
+      "en": "The mitigation plan repeats the earlier 70% minimum for 2050 and attributes it to the 2015 policy.",
+      "source": "Plan de mitigación de gases de efecto invernadero para el sector energía",
+      "sourceYear": 2017,
+      "url": "https://www.energia.gob.cl/sites/default/files/plan_de_mitigacion_sector_energia.pdf#page=35"
+    },
+    {
+      "id": "update30",
+      "document": "update",
+      "locator": "Primer propósito, M3, p. 25",
+      "year": 2030,
+      "pct": 80,
+      "operator": "=",
+      "category": "Renewables",
+      "denominator": "National electricity generation",
+      "es": "Para 2030, la meta de generación eléctrica con fuentes renovables es del 80%.",
+      "en": "The renewable share in M3 refers to 2030. It cannot establish the size of a revision to a 2050 target.",
+      "source": "Política Energética Nacional, actualización 2022",
+      "sourceYear": 2022,
+      "url": "https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25"
+    },
+    {
+      "id": "plan35",
+      "document": "plan",
+      "locator": "§ 3.3, recuadro 3.1, energía renovable, meta 2035",
+      "year": 2035,
+      "pct": 60,
+      "operator": ">",
+      "category": "Renewables",
+      "denominator": "National electricity generation",
+      "es": "Para 2035, la cuota renovable en la producción de electricidad debe superar el 60%.",
+      "en": "The box specifies a share strictly above 60%. Exactly 60% would miss that wording.",
+      "source": "Plan de mitigación de gases de efecto invernadero para el sector energía",
+      "sourceYear": 2017,
+      "url": "https://www.energia.gob.cl/sites/default/files/plan_de_mitigacion_sector_energia.pdf#page=35"
+    },
+    {
+      "id": "fuel50",
+      "document": "plan",
+      "locator": "§ 3.3, recuadro 3.1, matriz de combustibles, meta 2050",
+      "year": 2050,
+      "pct": 65,
+      "operator": "≥",
+      "category": "Fuels low in greenhouse gases and air pollutants",
+      "denominator": "National fuel mix",
+      "es": "Para 2050, la meta exige que al menos el 65% de los combustibles tenga bajas emisiones de gases de efecto invernadero y de contaminantes del aire.",
+      "en": "The 65% minimum applies to the fuel mix. Applying it to electricity generation changes the denominator.",
+      "source": "Plan de mitigación de gases de efecto invernadero para el sector energía",
+      "sourceYear": 2017,
+      "url": "https://www.energia.gob.cl/sites/default/files/plan_de_mitigacion_sector_energia.pdf#page=35"
+    }
+  ],
+  "pairs": [
+    {
+      "left": "pen50",
+      "right": "update50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "pen50",
+      "right": "plan50",
+      "comparable": true,
+      "differencePP": 0,
+      "reasons": []
+    },
+    {
+      "left": "pen50",
+      "right": "update30",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "pen50",
+      "right": "plan35",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "pen50",
+      "right": "fuel50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The shares use different totals."
+      ]
+    },
+    {
+      "left": "update50",
+      "right": "plan50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "update50",
+      "right": "update30",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The target years differ."
+      ]
+    },
+    {
+      "left": "update50",
+      "right": "plan35",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "update50",
+      "right": "fuel50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The shares use different totals.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "plan50",
+      "right": "update30",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "plan50",
+      "right": "plan35",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "plan50",
+      "right": "fuel50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The shares use different totals."
+      ]
+    },
+    {
+      "left": "update30",
+      "right": "plan35",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "update30",
+      "right": "fuel50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The shares use different totals.",
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    },
+    {
+      "left": "plan35",
+      "right": "fuel50",
+      "comparable": false,
+      "differencePP": null,
+      "reasons": [
+        "The sources count different kinds of energy.",
+        "The shares use different totals.",
+        "The target years differ.",
+        "A minimum, a strict threshold and a stated target have different meanings."
+      ]
+    }
+  ]
+}

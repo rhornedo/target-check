@@ -1,50 +1,54 @@
 # Target Check
 
-Open [the browser tool](https://rhornedo.github.io/target-check/) to check whether two targets are comparable. Edit a definition to try your own case. The second section contains the paired English and Spanish policy experiment. The browser data are a snapshot of the recorded run. The tests check the pairing and the displayed responses.
+[Make captions from text](https://rhornedo.github.io/target-check/) · [Try the ferry scene](https://rhornedo.github.io/target-check/#demo) · [Run the checks in a terminal](#batch-review)
 
-## Did Chile raise its renewable electricity target by 30 points?
+Paste a script. Add a video length in seconds or leave it blank. The editor splits the words into short captions and gives each one a place on the timeline. No account, file or API key is required.
 
-The short answer is that the two figures do not establish that change. The 2015 policy sets a minimum of 70% renewable electricity for 2050. The 2022 update allows renewables **or** zero-emission sources to supply 100% of electricity generation in 2050. The latter passage leaves the renewable share within that total unspecified.
+Use **Tap along** while you read aloud or play a local video to replace the estimated timing. Then export a subtitle track for an editor, plain text to share, or a silent animated GIF. The GIF uses a choice of three illustrated backgrounds and supports tracks up to 60 seconds with up to 100 captions. It runs at 640 × 360 with boundaries rounded to 10 ms. A player may change the playback speed of very short frames. To put subtitles on footage, bring the SRT or WebVTT into your video editor. Target Check does not transcribe audio or encode a new video.
 
-This offline pilot gives a policy analyst an auditable way to spot that error before publishing a comparison. It covers six statements in three Spanish-language documents from Chile’s Ministry of Energy. All six describe targets. Actual generation, compliance and forecasts fall outside the study.
+## Review a translation
 
-## Check the source passages
+In [The last crossing](https://rhornedo.github.io/target-check/#demo), a family has 15 minutes to catch the ferry. The Spanish captions give them 50. Fix that line and follow **Next flag** to an English sentence left in the Spanish track. A later line disappears entirely. The story and mistakes are fictional. Both [English](examples/crossing.en.srt) and [Spanish](examples/crossing.es.srt) tracks are here for testing.
 
-| Document and locator | Statements used |
-| --- | --- |
-| [Energía 2050, 2015](https://www.energia.gob.cl/sites/default/files/energia_2050_-_politica_energetica_de_chile.pdf#page=111), Annex 1, guideline 21, printed p. 109 | Renewable generation ≥70% in 2050. |
-| [Energy sector mitigation plan, 2017](https://www.energia.gob.cl/sites/default/files/plan_de_mitigacion_sector_energia.pdf#page=35), §3.3, box 3.1, renewable energy and fuel mix | Renewable generation >60% in 2035 and ≥70% in 2050. Low-emission fuels ≥65% of the fuel mix in 2050. The box credits the 2015 policy. |
-| [National energy policy update, 2022](https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25), first purpose, M3, printed p. 25 | Renewables at 80% of generation in 2030. Renewables or zero-emission sources at 100% in 2050. |
+1. Open the track you want to change. One file is enough to check reading speed, lengths and overlaps.
+2. Add an optional reference for the same recording to find unpaired cues or changes to written digits. If a time shift is suggested, check it against the recording before you apply it.
+3. Choose English, French or Spanish as the expected language to flag unexpected language switches. Check the results manually. The model abstains on uncertain lines. It cannot assess translation quality.
+4. Edit a cue, insert a missing line, or mark a deliberate difference reviewed. The review CSV includes times, cue numbers and reasons. Download your work before closing the page. Changes live in this tab only.
 
-The dataset uses the full wording of M3. Its shorter indicator label mentions renewables alone, so reading just the label would miss the broader 2050 scope. The Ministry’s printed page numbers can differ from a viewer’s PDF page count. Use the section and target identifiers to locate the passages.
+[Format guide](FORMATS.md) · [Draft timing](DRAFT.md) · [Alignment study](ALIGNMENT.md) · [Language evaluation](LANGUAGE.md)
 
-## Run the comparison
+## How the checks work
 
-Use Python 3.9 or later in this folder. No packages, API credentials or network requests are needed.
+- Go runs the same review in a native command and in WebAssembly. React handles playback and editing. A Web Worker processes the text, so the interface stays available. Static files are served from GitHub Pages. Video playback uses a local object URL. No media, caption text or analytics are sent back by the app.
+- The [line planner](engine/draft.go) uses dynamic programming to balance line lengths against breaks at punctuation. The browser drafts at 36 characters per line and 16 per second. Existing files start at 42 and 20. The targets are adjustable. Newlines in the input force new captions. Automatic timing is an estimate from text length.
+- The [timing matcher](engine/align.go) groups up to three consecutive captions on either side of a single caption. Across 100 synthetic track pairs with up to 450 ms of timing jitter, grouping cut false gaps from 2,091 to 81. A constant delay caused a different failure. Without correction, grouping recovered fewer exact matches than a simpler baseline. [Read the full comparison](ALIGNMENT.md).
+- A local [character trigram model](engine/language.go) was trained on 180 original sentences. It identified 80 of 108 synthetic dialogue cues correctly, skipping 28. It skipped 30 of 36 short fragments. These are small controlled tests. Model outputs are cues for a human reviewer.
+- Numeric checks compare repeated digit strings across a matched group, preserving signs and percentages while tolerating decimal comma and point substitutions. Check units, thousands separators, dates, spoken numbers and context yourself. Equivalent wording and translated idioms can still be flagged.
 
-```sh
-python3 -B -m unittest -v
-python3 -B compare.py > report.json
-```
+## Batch review
 
-The report enumerates all 15 distinct pairs. Exactly one passes every check. The 2017 plan repeats the 2015 renewable floor for 2050, giving **0 percentage points** difference. This is one target repeated in two documents. Its repetition provides no independent evidence of progress.
-
-Each record in `evidence.json` includes a Spanish paraphrase, an English reading and a locator. The records were prepared with AI assistance against indexed Ministry document text. Independent review is pending. The validator reads structured fields, with no automatic extraction, model evaluation or implied government endorsement.
-
-## Rules and limits
-
-The category, denominator, target year and qualifier must all match. The symbol = marks a stated percentage without an explicit minimum. It says nothing about legal enforceability. A qualifying pair receives the right-hand target minus the left in percentage points. Other pairs carry a null difference and every reason for withholding the calculation.
-
-The rule deliberately favours a review over an easy subtraction. Two different milestones may still describe a useful pathway. Two targets expressed with different qualifications may warrant discussion. Neither comparison, on its own, supports a numerical claim about the revision of a like-for-like target. The small sample was selected to demonstrate those distinctions and does not estimate how often they occur.
-
-## Paired language model experiment
-
-The browser app also offers a separate, recorded run. In each of six cases a paraphrase in Spanish is paired with a supported English statement and a deliberately changed one. Reference decisions are provisional. The two prompts, constraints and sampling settings are in evaluate.py. The first prompt agreed on 10/12 with two false rejections. The second agreed on 8/12 with four false approvals. Each comparison uses the same model. These are paired examples with shared sources, too few for general performance claims. The constrained output is a classification, and neither setting verifies the underlying PDF.
-
-Inspect audit.json without installing anything. To repeat the run use Python 3.11+, llama.cpp b13839 and the Qwen2.5-0.5B-Instruct Q4_0 weights matching the SHA-256 in evaluate.py. The script starts a temporary loopback-only CPU server. Download those two dependencies separately. Hardware and inference versions can affect outputs.
+Go 1.25 or newer. The command has no third-party Go dependencies. It emits one JSON record per file. Indices inside links and issues start at zero. The editor and human-readable messages use one-based cue numbers.
 
 ```sh
-python3 -B evaluate.py --model /path/to/model.gguf --server /path/to/llama-server
+go test ./...
+go run ./cmd/targetcheck -lang es -source examples/crossing.en.srt examples/crossing.es.srt
+go build -o build/targetcheck ./cmd/targetcheck
+./build/targetcheck -cps 20 -width 42 -fail examples/*.srt
 ```
 
-The online tool uses only the recorded responses. Custom comparisons use the explicit rules in the browser. No model or document is uploaded.
+The final example deliberately exits 1 because the Spanish file contains review flags. Without `-fail`, a successful check exits 0 even when there are findings. Invalid input or an unreadable file exits 2. A malformed track in a batch does not stop the next track from being checked.
+
+## Build the site
+
+Tested with Go 1.26.12, Node 24 and pnpm 11. The [build](web/build.mjs) uses the matching Go runtime, compresses the WebAssembly module and bundles local fonts, icons and scripts. The [integration tests](web/check.mjs) exercise that exact worker and compare its output to the native executable.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm test
+pnpm preview
+```
+
+Open [the preview](http://127.0.0.1:4323/). The deployment directory is `docs/`. Use a recent browser with WebAssembly, workers and gzip decompression. [Third-party licences](docs/licenses.txt) cover the runtime, fonts, React, Lucide and gifenc.
+
+The earlier Chile policy comparison is preserved [online](https://rhornedo.github.io/target-check/policy/) with its [method and Python tests](POLICY.md).

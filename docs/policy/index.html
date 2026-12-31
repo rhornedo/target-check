@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Target Check · Electricity policy · Evidence desk</title>
+    <meta name="author" content="Ricardo Hornedo" />
+    <link rel="canonical" href="https://rhornedo.github.io/target-check/policy/" />
+    <link rel="stylesheet" href="tool.css" />
+  </head>
+  <body style="--tone: #006c65">
+    <header>
+      <div class="bar">
+        <strong class="brand"
+          ><svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="8" fill="var(--tone)" />
+            <path d="M6 21 14 7h5l-8 14Zm9 0 6-10 3 5-3 5Z" fill="white" />
+            <circle cx="24" cy="23" r="3" fill="#ff7955" /></svg
+          >Target Check</strong
+        ><span class="muted">Electricity policy · Evidence desk</span>
+      </div>
+    </header>
+    <main>
+      <div class="intro row">
+        <div>
+          <h1>Can we compare these targets?</h1>
+          <p>
+            Check what each percentage actually counts before reporting a
+            change. Try two public targets from Chile, or enter your own.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="reset">Chile example</button
+          ><button id="report" class="primary">Export brief</button>
+        </div>
+      </div>
+      <section class="pair" id="forms"></section>
+      <section class="box gap" id="answer" aria-live="polite">
+        <div id="decision" class="large"></div>
+        <p id="summary" class="sp"></p>
+        <div id="checks" class="checks"></div>
+      </section>
+      <section class="box gap">
+        <div class="row">
+          <h2>When AI reads energy policy</h2>
+          <button id="export">Export 12 reviews</button>
+        </div>
+        <p class="sp">
+          Two instructions. The same small language model. Which one would you
+          trust to check English claims against Spanish sources?
+        </p>
+        <div class="pair gap">
+          <div class="warn">
+            <b>Short prompt · 10 of 12 matched</b><br />Two unsupported
+            rejections. No false approvals.
+          </div>
+          <div class="warn">
+            <b>Detailed prompt · 8 of 12 matched</b><br />Four false approvals.
+            No unsupported rejections.
+          </div>
+        </div>
+        <div class="row gap">
+          <label style="flex: 1; min-width: 160px"
+            >Review a case<select id="case"></select></label
+          ><button id="miss">Next false approval</button>
+        </div>
+        <div class="pair gap">
+          <div class="box">
+            <span class="mini">Spanish paraphrase</span>
+            <p class="sp" lang="es" id="source"></p>
+            <a id="link" class="muted" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="box">
+            <span class="mini">English claim</span>
+            <h3 class="sp" id="claim"></h3>
+            <div class="actions gap">
+              <button id="yes">Supported</button
+              ><button id="no">Needs review</button>
+            </div>
+          </div>
+        </div>
+        <div class="note gap" hidden id="score" aria-live="polite"></div>
+        <details>
+          <summary>Experiment design and sources</summary>
+          <p>
+            These are recorded outputs from Qwen2.5-0.5B-Instruct Q4_0. Each of
+            six Spanish paraphrases was paired with a supported claim and a near
+            miss. Only the prompt, source text and claim went into each run.
+            Greedy decoding restricted the answers to Supported or Review. The
+            detailed prompt named the year, denominator, technology and
+            threshold explicitly.
+          </p>
+          <p>
+            The 12 draft labels were prepared with AI assistance. The cases
+            share sources and need independent review. Results measure this
+            pilot, not general model quality. User edits above never enter a
+            model.
+            <a href="../target-check.zip" download
+              >Get code, exact prompts, data and tests</a
+            >.
+          </p>
+        </details>
+      </section>
+      <style>
+        .checks {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 20px;
+        }
+        .checks span {
+          padding: 7px 12px;
+          font-size: 0.92rem;
+        }
+        .ref {
+          font-size: 0.95rem;
+          padding: 10px 0;
+          min-height: 72px;
+        }
+        .mark {
+          font: 600 1rem Grotesk;
+          color: var(--tone);
+        }
+        #forms .fields {
+          grid-template-columns: 1fr 1fr;
+        }
+        .case-name {
+          font-weight: 600;
+        }
+        .question {
+          margin-bottom: 16px;
+        }
+        .ref a {
+          overflow-wrap: anywhere;
+        }
+        #case {
+          max-width: 600px;
+        }
+        .box .box {
+          box-shadow: none;
+          background: #f8faf9;
+        }
+        #answer {
+          border-left: 6px solid var(--tone);
+        }
+        #answer.off {
+          border-color: #f4653d;
+        }
+        #answer .large {
+          font-size: clamp(1.6rem, 3vw, 2.4rem);
+        }
+        #link {
+          display: block;
+          margin-top: 12px;
+        }
+        #score {
+          white-space: pre-line;
+        }
+        #forms h3 {
+          margin-bottom: 12px;
+        }
+        .line {
+          grid-column: 1/-1;
+        }
+        .box input {
+          padding: 10px;
+        }
+        .box select {
+          padding-left: 9px;
+        }
+        .ref p {
+          margin-bottom: 5px;
+        }
+      </style>
+    </main>
+    <footer>
+      <a href="https://rhornedo.github.io/">Ricardo Hornedo</a>
+      <span>Runs in your browser · <a href="https://github.com/rhornedo/target-check">Source on GitHub</a></span>
+    </footer>
+    <script src="tool.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

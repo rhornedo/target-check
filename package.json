@@ -1,0 +1,21 @@
+{
+  "name": "target-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "go test ./... && node web/check.mjs",
+    "preview": "python3 -m http.server 4323 --bind 127.0.0.1 --directory docs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource/ibm-plex-mono": "6.0.2",
+    "gifenc": "1.0.3",
+    "lucide-react": "1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

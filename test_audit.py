@@ -29,6 +29,6 @@ class TestPairedAudit(unittest.TestCase):
             self.assertEqual((correct, false_approvals), expected)
 
     def test_browser_responses_match_recording(self):
-        text = (HERE / 'docs' / 'data.js').read_text()
+        text = (HERE / 'docs' / 'policy' / 'data.js').read_text()
         self.assertEqual(json.loads(text.split('const audit=')[1].strip().rstrip(';')), self.rows)
 
